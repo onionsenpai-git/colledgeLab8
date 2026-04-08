@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Работа с массивами и объектами</title>
+</head>
+<body>
+    <h1>Список пользователей</h1>
+    <ul id="usersList"></ul>
+    <button id="addUserButton">Добавить пользователя</button>
+
+    <script>
+        
+        const numbers = [10, 25, 30, 45, 50];
+        console.log('Массив чисел:', numbers);
+
+        // Пункт 2: Добавляем новое число в массив
+        numbers.push(60);
+        console.log('Массив после добавления числа:', numbers);
+
+        // Пункт 3: Перебираем массив и выводим каждый элемент отдельно
+        console.log('Элементы массива по отдельности:');
+        numbers.forEach(num => console.log(num));
+
+        const user = {
+            name: 'Иван',
+            age: 28,
+            city: 'Москва'
+        };
+
+        const users = [
+            { name: 'Анна', age: 24, city: 'Санкт-Петербург' },
+            { name: 'Пётр', age: 32, city: 'Новосибирск' },
+            { name: 'Мария', age: 29, city: 'Екатеринбург' }
+        ];
+
+        function renderUsersList() {
+            const usersListElement = document.getElementById('usersList');
+            usersListElement.innerHTML = ''; // Очищаем список перед обновлением
+
+            users.forEach(user => {
+                const listItem = document.createElement('li');
+                listItem.textContent = `${user.name}, ${user.age} лет, ${user.city}`;
+                usersListElement.appendChild(listItem);
+            });
+        }
+
+        renderUsersList();
+
+        document.getElementById('addUserButton').addEventListener('click', function() {
+            const newUser = {
+                name: `Пользователь ${users.length + 1}`,
+                age: 20 + (users.length % 10),
+                city: `Город ${users.length + 1}`
+            };
+
+            users.push(newUser);
+
+            renderUsersList();
+        });
+    </script>
+</body>
+</html>
